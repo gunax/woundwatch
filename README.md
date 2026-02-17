@@ -116,7 +116,7 @@ See individual service READMEs for deployment instructions:
 
 ## 📄 License
 
-[Add your license here]
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)
 
 ## 🤝 Contributing
 
