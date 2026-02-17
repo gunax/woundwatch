@@ -81,7 +81,7 @@ async def create_assessment(
     # Create assessment record
     assessment = Assessment(
         patient_id=questionnaire_obj.patient_id,
-        questionnaire=questionnaire_obj.model_dump(),
+        questionnaire=questionnaire_obj.model_dump(mode='json'),
         status=AssessmentStatus.PROCESSING,
         image_metadata=[],  # Will be populated after upload
     )
