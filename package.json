@@ -1,0 +1,42 @@
+{
+  "name": "medgemma-ssi-assessment",
+  "version": "1.0.0",
+  "description": "AI-powered Surgical Site Infection risk assessment system",
+  "private": true,
+  "scripts": {
+    "dev": "docker-compose up",
+    "dev:build": "docker-compose up --build",
+    "dev:detached": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "clean": "docker-compose down -v",
+    "logs": "docker-compose logs -f",
+    "logs:backend": "docker-compose logs -f backend",
+    "logs:patient": "docker-compose logs -f patient-portal",
+    "logs:clinical": "docker-compose logs -f clinical-dashboard",
+    "backend": "cd backend && uvicorn app.main:app --reload",
+    "patient": "cd patient-portal && npm run dev",
+    "clinical": "cd clinical-dashboard && npm run dev",
+    "test": "npm run test:backend && npm run test:patient && npm run test:clinical",
+    "test:backend": "cd backend && pytest",
+    "test:patient": "cd patient-portal && npm test",
+    "test:clinical": "cd clinical-dashboard && npm test",
+    "install:all": "npm run install:patient && npm run install:clinical",
+    "install:patient": "cd patient-portal && npm install",
+    "install:clinical": "cd clinical-dashboard && npm install"
+  },
+  "keywords": [
+    "medgemma",
+    "medical-ai",
+    "ssi",
+    "surgical-site-infection",
+    "fastapi",
+    "nextjs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "workspaces": [
+    "patient-portal",
+    "clinical-dashboard",
+    "shared"
+  ]
+}
