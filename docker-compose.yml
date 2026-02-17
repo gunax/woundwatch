@@ -50,6 +50,7 @@ services:
       S3_BUCKET: ${S3_BUCKET:-ssi-assessments}
       MODEL_DEVICE: ${MODEL_DEVICE:-cpu}
       DEBUG: ${DEBUG:-false}
+      HF_TOKEN: ${HF_TOKEN:-}
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     volumes:
@@ -70,43 +71,43 @@ services:
     #           count: 1
     #           capabilities: [gpu]
 
-  # Patient Portal - Next.js
-  patient-portal:
-    build:
-      context: ./patient-portal
-      dockerfile: Dockerfile
-    container_name: medgemma-patient-portal
-    environment:
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
-    ports:
-      - "${PATIENT_PORTAL_PORT:-3000}:3000"
-    volumes:
-      - ./patient-portal:/app
-      - /app/node_modules
-      - /app/.next
-    depends_on:
-      - backend
-    # For development with hot reload
-    command: npm run dev
+  # Patient Portal - Next.js (commented out until created)
+  # patient-portal:
+  #   build:
+  #     context: ./patient-portal
+  #     dockerfile: Dockerfile
+  #   container_name: medgemma-patient-portal
+  #   environment:
+  #     NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
+  #   ports:
+  #     - "${PATIENT_PORTAL_PORT:-3000}:3000"
+  #   volumes:
+  #     - ./patient-portal:/app
+  #     - /app/node_modules
+  #     - /app/.next
+  #   depends_on:
+  #     - backend
+  #   # For development with hot reload
+  #   command: npm run dev
 
-  # Clinical Dashboard - Next.js
-  clinical-dashboard:
-    build:
-      context: ./clinical-dashboard
-      dockerfile: Dockerfile
-    container_name: medgemma-clinical-dashboard
-    environment:
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
-    ports:
-      - "${CLINICAL_DASHBOARD_PORT:-3001}:3000"
-    volumes:
-      - ./clinical-dashboard:/app
-      - /app/node_modules
-      - /app/.next
-    depends_on:
-      - backend
-    # For development with hot reload
-    command: npm run dev
+  # Clinical Dashboard - Next.js (commented out until created)
+  # clinical-dashboard:
+  #   build:
+  #     context: ./clinical-dashboard
+  #     dockerfile: Dockerfile
+  #   container_name: medgemma-clinical-dashboard
+  #   environment:
+  #     NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
+  #   ports:
+  #     - "${CLINICAL_DASHBOARD_PORT:-3001}:3000"
+  #   volumes:
+  #     - ./clinical-dashboard:/app
+  #     - /app/node_modules
+  #     - /app/.next
+  #   depends_on:
+  #     - backend
+  #   # For development with hot reload
+  #   command: npm run dev
 
 volumes:
   postgres_data:
