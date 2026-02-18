@@ -2,126 +2,152 @@
 
 AI-powered Surgical Site Infection (SSI) risk assessment system for the [MedGemma Impact Challenge](https://www.kaggle.com/competitions/med-gemma-impact-challenge/overview).
 
-## 🏗️ Architecture
+## Architecture
 
-This is a monorepo containing three main components:
+This is a monorepo containing the following components:
 
 ```
 medgemma/
 ├── backend/              # FastAPI backend with MedGemma AI model
-├── patient-portal/       # Patient-facing web app for wound photo submission
-├── clinical-dashboard/   # Clinical dashboard for healthcare providers
-└── shared/              # Shared types, utilities, and configurations
+│   ├── app/              # Application code (API, services, models)
+│   └── docker/           # Docker Compose for PostgreSQL + MinIO
+├── patient-portal/       # Next.js patient-facing web app (PWA)
+└── clinical-dashboard/   # (Planned) Clinical dashboard for healthcare providers
 ```
 
-## 🚀 Quick Start
+## Prerequisites
 
-### Prerequisites
-- Docker and Docker Compose
-- Python 3.11+ (for backend development)
-- Node.js 18+ (for frontend development)
-- GPU with CUDA support (recommended for production)
+- **Docker and Docker Compose** - for PostgreSQL and MinIO
+- **Python 3.11+** - for the backend
+- **Node.js 18+** - for the patient portal
 
-### Development Setup
+### Optional
 
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd medgemma
-   ```
+- NVIDIA GPU with 16GB+ VRAM for real MedGemma inference
+- Apple Silicon Macs can use MPS backend
+- CPU mode available for development (uses mock inference)
 
-2. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
-   ```
+## Running the Application
 
-3. **Start all services**
-   ```bash
-   docker-compose up -d
-   ```
+### 1. Start Infrastructure (PostgreSQL + MinIO)
 
-4. **Access the applications**
-   - Backend API: http://localhost:8000
-   - Patient Portal: http://localhost:3000
-   - Clinical Dashboard: http://localhost:3001
-   - MinIO Console: http://localhost:9001
+```bash
+cd backend/docker
+docker-compose up -d
+```
 
-## 📦 Services
+This starts:
+- **PostgreSQL** on `localhost:5432`
+- **MinIO** (S3-compatible storage) on `localhost:9000`
+- **MinIO Console** on `localhost:9001` (user: `minioadmin` / pass: `minioadmin`)
 
-### Backend (`/backend`)
-FastAPI-based REST API that processes wound images using MedGemma 1.5 4B model.
+Verify services are running:
+```bash
+docker-compose ps
+```
 
-- **Tech**: FastAPI, SQLAlchemy, PyTorch, HuggingFace Transformers
-- **Features**: Async processing, S3 storage, PostgreSQL database
-- **Docs**: See [backend/README.md](backend/README.md)
+### 2. Start the Backend API
 
-### Patient Portal (`/patient-portal`)
-Web application for patients to submit wound photos and questionnaires.
-
-- **Tech**: Next.js, React, TypeScript
-- **Features**: Photo upload, questionnaire forms, assessment status tracking
-
-### Clinical Dashboard (`/clinical-dashboard`)
-Dashboard for healthcare providers to review assessments and patient data.
-
-- **Tech**: Next.js, React, TypeScript
-- **Features**: Assessment review, risk visualization, clinical notes
-
-### Shared (`/shared`)
-Shared TypeScript types, API clients, and utilities used across frontends.
-
-## 🛠️ Development
-
-### Backend Development
 ```bash
 cd backend
-python -m venv .venv
-source .venv/bin/activate  # or `.venv\Scripts\activate` on Windows
-pip install -r requirements.txt -r requirements-dev.txt
-uvicorn app.main:app --reload
+
+# Create and activate virtual environment (first time only)
+python3.11 -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies (first time only)
+pip install -r requirements.txt
+
+# Copy environment config (first time only)
+cp .env.example .env
+
+# Start the API server
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-### Frontend Development
+The API will be available at:
+- **API**: http://localhost:8000
+- **Swagger Docs**: http://localhost:8000/docs
+- **Health Check**: http://localhost:8000/api/v1/health
+
+> For development without a GPU, set `DEBUG=true` and `MODEL_DEVICE=cpu` in `.env`.
+> This enables mock inference that returns realistic example assessments instantly.
+
+### 3. Start the Patient Portal
+
 ```bash
-cd patient-portal  # or clinical-dashboard
+cd patient-portal
+
+# Install dependencies (first time only)
 npm install
+
+# Start the dev server
 npm run dev
 ```
 
-## 🧪 Testing
+The patient portal will be available at:
+- **App**: http://localhost:3000
+
+### Quick Reference
+
+| Service          | URL                    | Notes                        |
+|------------------|------------------------|------------------------------|
+| Patient Portal   | http://localhost:3000   | Next.js dev server           |
+| Backend API      | http://localhost:8000   | FastAPI with auto-reload     |
+| API Docs         | http://localhost:8000/docs | Interactive Swagger UI    |
+| MinIO Console    | http://localhost:9001   | `minioadmin` / `minioadmin`  |
+| PostgreSQL       | localhost:5432          | `postgres` / `postgres`      |
+
+## How It Works
+
+1. Patient opens the portal on their phone and starts an assessment
+2. They answer questions about their surgery, symptoms, and medical history
+3. They take 1-3 photos of their surgical wound using their phone camera
+4. The app submits the questionnaire and images to the backend API
+5. The backend processes images with MedGemma AI and returns a risk assessment
+6. The patient sees their infection risk level, findings, and recommendations
+
+## Development
+
+### Backend
+
+```bash
+cd backend
+source .venv/bin/activate
+uvicorn app.main:app --reload
+```
+
+See [backend/BACKEND_README.md](backend/BACKEND_README.md) for detailed backend documentation.
+
+### Patient Portal
+
+```bash
+cd patient-portal
+npm run dev
+```
+
+Built with Next.js 16, Tailwind CSS, shadcn/ui, and designed mobile-first as a PWA.
+
+### Running Tests
 
 ```bash
 # Backend tests
-cd backend
-pytest
+cd backend && pytest
 
-# Frontend tests
-cd patient-portal
-npm test
+# Backend tests with coverage
+cd backend && pytest --cov=app tests/
 ```
 
-## 📝 API Documentation
+## API Documentation
 
 Once the backend is running, visit:
 - Swagger UI: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 
-## 🚢 Deployment
-
-See individual service READMEs for deployment instructions:
-- [Backend Deployment](backend/README.md#deployment)
-- Patient Portal Deployment (TBD)
-- Clinical Dashboard Deployment (TBD)
-
-## 📄 License
+## License
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)
 
-## 🤝 Contributing
-
-This project is being developed for the MedGemma Impact Challenge.
-
-## 🏥 About
+## About
 
 This system helps assess post-surgical infection risk by analyzing wound images and patient-reported symptoms using Google's MedGemma AI model.
