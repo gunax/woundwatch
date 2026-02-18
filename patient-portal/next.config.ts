@@ -3,6 +3,7 @@ import withPWA from "@ducanh2912/next-pwa";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  turbopack: {}, // Silence webpack/turbopack warning from PWA plugin
   images: {
     remotePatterns: [
       {
