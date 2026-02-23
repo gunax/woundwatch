@@ -17,15 +17,13 @@ interface StepProgressProps {
 
 const STEP_LABELS = [
   'Surgery Info',
-  'Symptoms',
-  'Medical History',
   'Photos',
   'Review',
 ];
 
 export function StepProgress({
   currentStep,
-  totalSteps = 5,
+  totalSteps = 3,
   completedSteps = [],
 }: StepProgressProps) {
   const progressPercentage = (currentStep / totalSteps) * 100;

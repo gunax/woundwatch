@@ -5,18 +5,21 @@ import json
 import logging
 import time
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from PIL import Image
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.dependencies import get_db, get_model_service, get_storage_service
+from app.dependencies import get_db, get_model_service, get_storage_service, require_clinical_key
 from app.models.assessment import Assessment, AssessmentStatus, RiskLevel
 from app.schemas.assessment import (
     AssessmentCreateResponse,
+    AssessmentListItem,
+    AssessmentListResponse,
     AssessmentResponse,
     ImageMetadata,
     ModelMetadata,
@@ -31,6 +34,53 @@ from app.utils.result_parser import AssessmentResultParser
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
+
+
+@router.get("/assessments", response_model=AssessmentListResponse)
+async def list_assessments(
+    status: Optional[str] = Query(None, description="Filter by status"),
+    risk_level: Optional[str] = Query(None, description="Filter by risk level"),
+    patient_id: Optional[UUID] = Query(None, description="Filter by patient ID"),
+    limit: int = Query(20, ge=0, le=100, description="Max items to return"),
+    offset: int = Query(0, ge=0, description="Number of items to skip"),
+    db: AsyncSession = Depends(get_db),
+    _: None = Depends(require_clinical_key),
+):
+    """List assessments with optional filters. Requires clinical API key."""
+    query = select(Assessment).order_by(Assessment.submitted_at.desc())
+    count_query = select(func.count()).select_from(Assessment)
+
+    if status:
+        query = query.where(Assessment.status == AssessmentStatus(status))
+        count_query = count_query.where(Assessment.status == AssessmentStatus(status))
+    if risk_level:
+        query = query.where(Assessment.risk_level == RiskLevel[risk_level.upper()])
+        count_query = count_query.where(Assessment.risk_level == RiskLevel[risk_level.upper()])
+    if patient_id:
+        query = query.where(Assessment.patient_id == patient_id)
+        count_query = count_query.where(Assessment.patient_id == patient_id)
+
+    total = await db.scalar(count_query) or 0
+    result = await db.execute(query.offset(offset).limit(limit))
+    assessments = result.scalars().all()
+
+    return AssessmentListResponse(
+        assessments=[
+            AssessmentListItem(
+                assessment_id=a.id,
+                patient_id=a.patient_id,
+                status=a.status.value,
+                submitted_at=a.submitted_at,
+                completed_at=a.completed_at,
+                risk_level=a.risk_level.value if a.risk_level else None,
+                requires_immediate_attention=a.requires_immediate_attention,
+            )
+            for a in assessments
+        ],
+        total=total,
+        limit=limit,
+        offset=offset,
+    )
 
 
 @router.post("/assessments", response_model=AssessmentCreateResponse, status_code=202)

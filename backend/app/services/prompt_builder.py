@@ -56,20 +56,20 @@ Please provide your assessment in a clear, structured format with the following 
         Returns:
             Formatted clinical prompt string
         """
-        # Extract symptoms
-        symptoms = questionnaire.get("symptoms", {})
+        # Extract symptoms (may be None if not collected)
+        symptoms = questionnaire.get("symptoms") or {}
         symptoms_text = SSIPromptBuilder._format_symptoms(symptoms)
 
-        # Format antibiotics status
-        antibiotics_taken = questionnaire.get("antibiotics_taken", False)
+        # Format antibiotics status (may be None if not collected)
+        antibiotics_taken = questionnaire.get("antibiotics_taken") or False
         antibiotics_status = (
             "Currently taking prescribed antibiotics"
             if antibiotics_taken
             else "Not currently taking antibiotics"
         )
 
-        # Format chronic conditions
-        conditions_list = questionnaire.get("chronic_conditions", [])
+        # Format chronic conditions (may be None if not collected)
+        conditions_list = questionnaire.get("chronic_conditions") or []
         conditions = ", ".join(conditions_list) if conditions_list else "None reported"
 
         # Get notes or default

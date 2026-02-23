@@ -1,5 +1,5 @@
 /**
- * Dynamic step router for 5-step assessment form
+ * Dynamic step router for 3-step assessment form
  */
 
 'use client';
@@ -11,8 +11,6 @@ import { usePatientStore } from '@/lib/store/patient.store';
 import { useSubmitAssessment } from '@/lib/hooks/use-assessment';
 import { FormNavigation } from '@/components/assessment/form-navigation';
 import { Step1SurgeryInfo, type Step1Data } from '@/components/assessment/steps/step1-surgery-info';
-import { Step2Symptoms, type Step2Data } from '@/components/assessment/steps/step2-symptoms';
-import { Step3MedicalHistory, type Step3Data } from '@/components/assessment/steps/step3-medical-history';
 import { Step4Photos, type Step4Data } from '@/components/assessment/steps/step4-photos';
 import { Step5Review } from '@/components/assessment/steps/step5-review';
 import { daysBetween } from '@/lib/utils';
@@ -31,7 +29,7 @@ export default function StepPage() {
 
   // Validate step number
   useEffect(() => {
-    if (step < 1 || step > 5 || isNaN(step)) {
+    if (step < 1 || step > 3 || isNaN(step)) {
       router.replace('/assessment/step/1');
       return;
     }
@@ -39,15 +37,15 @@ export default function StepPage() {
     // Update store
     setCurrentStep(step);
 
-    // Step 5 (Review) is always valid since it's just displaying data
-    if (step === 5) {
+    // Step 3 (Review) is always valid since it's just displaying data
+    if (step === 3) {
       setIsStepValid(true);
     }
   }, [step, setCurrentStep, router]);
 
   // Navigation handlers
   const goToNextStep = () => {
-    if (step < 5) {
+    if (step < 3) {
       router.push(`/assessment/step/${step + 1}`);
     }
   };
@@ -64,17 +62,7 @@ export default function StepPage() {
     setIsStepValid(true);
   };
 
-  const handleStep2Valid = (data: Step2Data) => {
-    updateFormData({ symptoms: data });
-    setIsStepValid(true);
-  };
-
-  const handleStep3Valid = (data: Step3Data) => {
-    updateFormData(data);
-    setIsStepValid(true);
-  };
-
-  const handleStep4Valid = (data: Step4Data) => {
+  const handleStep2Valid = (data: Step4Data) => {
     updateFormData(data);
     setIsStepValid(true);
   };
@@ -93,15 +81,9 @@ export default function StepPage() {
         return;
       }
 
-      if (!formData.symptoms) {
-        toast.error('Please complete symptoms information');
-        router.push('/assessment/step/2');
-        return;
-      }
-
       if (!formData.images || formData.images.length === 0) {
         toast.error('Please upload at least one photo');
-        router.push('/assessment/step/4');
+        router.push('/assessment/step/2');
         return;
       }
 
@@ -114,11 +96,7 @@ export default function StepPage() {
         surgery_type: formData.surgery_type,
         surgery_date: formData.surgery_date,
         wound_location: formData.wound_location,
-        symptoms: formData.symptoms,
         days_post_surgery,
-        antibiotics_taken: formData.antibiotics_taken ?? false,
-        chronic_conditions: formData.chronic_conditions || [],
-        notes: formData.notes,
       };
 
       // Submit assessment
@@ -159,36 +137,14 @@ export default function StepPage() {
 
       case 2:
         return (
-          <Step2Symptoms
-            defaultValues={formData.symptoms}
+          <Step4Photos
+            defaultValues={{ images: formData.images || [] }}
             onValid={handleStep2Valid}
             onInvalid={handleStepInvalid}
           />
         );
 
       case 3:
-        return (
-          <Step3MedicalHistory
-            defaultValues={{
-              antibiotics_taken: formData.antibiotics_taken,
-              chronic_conditions: formData.chronic_conditions,
-              notes: formData.notes,
-            }}
-            onValid={handleStep3Valid}
-            onInvalid={handleStepInvalid}
-          />
-        );
-
-      case 4:
-        return (
-          <Step4Photos
-            defaultValues={{ images: formData.images || [] }}
-            onValid={handleStep4Valid}
-            onInvalid={handleStepInvalid}
-          />
-        );
-
-      case 5:
         return <Step5Review formData={formData} />;
 
       default:
@@ -202,7 +158,7 @@ export default function StepPage() {
 
       <FormNavigation
         currentStep={step}
-        totalSteps={5}
+        totalSteps={3}
         onBack={goToPreviousStep}
         onNext={goToNextStep}
         onSubmit={handleSubmit}

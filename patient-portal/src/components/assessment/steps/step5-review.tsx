@@ -1,40 +1,24 @@
 /**
- * Step 5: Review & Submit
+ * Step 3: Review & Submit
  * Display all collected data for review before submission
  */
 
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { daysBetween, formatFileSize } from '@/lib/utils';
 import { Separator } from '@/components/ui/separator';
-import { AlertCircle, Calendar, MapPin, Pill, Stethoscope, Image as ImageIcon } from 'lucide-react';
-import type { FormData } from '@/lib/store/assessment.store';
+import { AlertCircle, Calendar, MapPin, Stethoscope, Image as ImageIcon } from 'lucide-react';
+import type { FormData } from '@/lib/schemas/assessment.schema';
 
 interface Step5Props {
-  formData: FormData;
+  formData: Partial<FormData> & { assessmentId?: string };
 }
 
 export function Step5Review({ formData }: Step5Props) {
-  const {
-    surgery_type,
-    surgery_date,
-    wound_location,
-    symptoms,
-    antibiotics_taken,
-    chronic_conditions,
-    notes,
-    images,
-  } = formData;
+  const { surgery_type, surgery_date, wound_location, images } = formData;
 
   const daysPostSurgery = surgery_date ? daysBetween(surgery_date) : 0;
-
-  const activeSymptoms = symptoms
-    ? Object.entries(symptoms)
-        .filter(([key, value]) => key !== 'pain_level' && value === true)
-        .map(([key]) => key.replace('_', ' '))
-    : [];
 
   return (
     <div className="space-y-4">
@@ -78,86 +62,6 @@ export function Step5Review({ formData }: Step5Props) {
               <p className="font-medium">{wound_location || 'Not specified'}</p>
             </div>
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Symptoms */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <AlertCircle className="h-5 w-5" />
-            Current Symptoms
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {activeSymptoms.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {activeSymptoms.map((symptom) => (
-                <Badge key={symptom} variant="secondary">
-                  {symptom.charAt(0).toUpperCase() + symptom.slice(1)}
-                </Badge>
-              ))}
-            </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">No symptoms reported</p>
-          )}
-
-          <Separator />
-
-          <div>
-            <p className="text-sm text-muted-foreground">Pain Level</p>
-            <div className="flex items-center gap-2">
-              <p className="text-2xl font-bold text-primary">
-                {symptoms?.pain_level ?? 0}
-              </p>
-              <span className="text-sm text-muted-foreground">/ 10</span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Medical History */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Pill className="h-5 w-5" />
-            Medical History
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div>
-            <p className="text-sm text-muted-foreground">Antibiotics Since Surgery</p>
-            <Badge variant={antibiotics_taken ? 'default' : 'outline'}>
-              {antibiotics_taken ? 'Yes' : 'No'}
-            </Badge>
-          </div>
-
-          <Separator />
-
-          <div>
-            <p className="text-sm text-muted-foreground">Chronic Conditions</p>
-            {chronic_conditions && chronic_conditions.length > 0 ? (
-              <div className="mt-2 flex flex-wrap gap-2">
-                {chronic_conditions.map((condition) => (
-                  <Badge key={condition} variant="secondary">
-                    {condition}
-                  </Badge>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-1 text-sm">None reported</p>
-            )}
-          </div>
-
-          {notes && (
-            <>
-              <Separator />
-              <div>
-                <p className="text-sm text-muted-foreground">Additional Notes</p>
-                <p className="mt-1 text-sm">{notes}</p>
-              </div>
-            </>
-          )}
         </CardContent>
       </Card>
 

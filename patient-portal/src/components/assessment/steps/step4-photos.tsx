@@ -5,7 +5,7 @@
 
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ImageCapture } from '@/components/assessment/image-capture';
 
@@ -21,20 +21,15 @@ interface Step4Props {
 
 export function Step4Photos({ defaultValues, onValid, onInvalid }: Step4Props) {
   const [images, setImages] = useState<File[]>(defaultValues?.images || []);
-  const prevIsValidRef = useRef<boolean | null>(null);
 
   useEffect(() => {
-    // Validate: must have 1-3 images
+    // Always sync to parent when image count changes — covers both validity
+    // changes and adding/replacing images while the count stays valid.
     const isValid = images.length >= 1 && images.length <= 3;
-
-    // Only call callbacks if validation state changed
-    if (prevIsValidRef.current !== isValid) {
-      prevIsValidRef.current = isValid;
-      if (isValid) {
-        onValid({ images });
-      } else {
-        onInvalid();
-      }
+    if (isValid) {
+      onValid({ images });
+    } else {
+      onInvalid();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [images.length]);

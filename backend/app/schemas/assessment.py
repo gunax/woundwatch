@@ -26,10 +26,10 @@ class QuestionnaireSchema(BaseModel):
     surgery_type: str = Field(..., description="Type of surgery performed")
     surgery_date: date = Field(..., description="Date of surgery")
     wound_location: str = Field(..., description="Location of surgical wound")
-    symptoms: SymptomsSchema = Field(..., description="Current symptoms")
+    symptoms: Optional[SymptomsSchema] = Field(None, description="Current symptoms")
     days_post_surgery: int = Field(..., ge=0, description="Days since surgery")
-    antibiotics_taken: bool = Field(
-        ..., description="Whether patient is taking antibiotics"
+    antibiotics_taken: Optional[bool] = Field(
+        None, description="Whether patient is taking antibiotics"
     )
     chronic_conditions: List[str] = Field(
         default_factory=list, description="List of chronic conditions"

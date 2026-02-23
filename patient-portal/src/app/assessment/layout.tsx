@@ -35,7 +35,7 @@ export default function AssessmentLayout({
         <div className="space-y-6">
           <StepProgress
             currentStep={displayStep}
-            totalSteps={5}
+            totalSteps={3}
             completedSteps={completedSteps}
           />
           {children}

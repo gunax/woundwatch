@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     api_key_patient: str = Field(default="dev_patient_key")
     api_key_clinical: str = Field(default="dev_clinical_key")
     cors_origins: List[str] = Field(
-        default=["http://localhost:3000", "http://localhost:8080"]
+        default=["http://localhost:3000", "http://localhost:3001", "http://localhost:8080"]
     )
 
     # Database

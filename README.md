@@ -21,12 +21,6 @@ medgemma/
 - **Python 3.11+** - for the backend
 - **Node.js 18+** - for the patient portal
 
-### Optional
-
-- NVIDIA GPU with 16GB+ VRAM for real MedGemma inference
-- Apple Silicon Macs can use MPS backend
-- CPU mode available for development (uses mock inference)
-
 ## Running the Application
 
 ### 1. Start Infrastructure (PostgreSQL + MinIO)

@@ -6,7 +6,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -34,11 +34,7 @@ interface Step1Props {
 }
 
 export function Step1SurgeryInfo({ defaultValues, onValid, onInvalid }: Step1Props) {
-  const {
-    register,
-    formState: { errors, isValid },
-    getValues,
-  } = useForm<Step1Data>({
+  const form = useForm<Step1Data>({
     resolver: zodResolver(step1Schema),
     mode: 'onChange',
     defaultValues: defaultValues || {
@@ -48,7 +44,15 @@ export function Step1SurgeryInfo({ defaultValues, onValid, onInvalid }: Step1Pro
     },
   });
 
-  // Notify parent whenever validation state changes
+  const { register, formState: { errors, isValid }, getValues, control } = form;
+
+  // Watch individual fields so the effect re-runs on every change, not just
+  // when isValid flips. This prevents stale values in the store when the user
+  // edits a field while the form is already valid.
+  const surgery_type = useWatch({ control, name: 'surgery_type' });
+  const surgery_date = useWatch({ control, name: 'surgery_date' });
+  const wound_location = useWatch({ control, name: 'wound_location' });
+
   useEffect(() => {
     if (isValid) {
       onValid(getValues());
@@ -56,7 +60,7 @@ export function Step1SurgeryInfo({ defaultValues, onValid, onInvalid }: Step1Pro
       onInvalid();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isValid]);
+  }, [surgery_type, surgery_date, wound_location, isValid]);
 
   return (
     <Card>
