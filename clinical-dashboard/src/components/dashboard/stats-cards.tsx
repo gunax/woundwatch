@@ -1,64 +1,80 @@
 "use client";
 
-import { ClipboardList, AlertTriangle, Loader2, CheckCircle2 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ClipboardList, AlertTriangle, Loader2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAssessmentStats } from "@/lib/hooks/use-assessments";
+import { cn } from "@/lib/utils";
+
+const CARDS = [
+  {
+    title: "Total Assessments",
+    key: "total" as const,
+    icon: ClipboardList,
+    iconBg: "bg-blue-50",
+    iconColor: "text-blue-600",
+    valueColor: "text-gray-900",
+  },
+  {
+    title: "Critical Alerts",
+    key: "critical" as const,
+    icon: AlertTriangle,
+    iconBg: "bg-red-50",
+    iconColor: "text-red-600",
+    valueColor: "text-red-700",
+  },
+  {
+    title: "Processing",
+    key: "processing" as const,
+    icon: Loader2,
+    iconBg: "bg-amber-50",
+    iconColor: "text-amber-600",
+    valueColor: "text-gray-900",
+  },
+];
 
 export function StatsCards() {
-  const { data: stats, isLoading } = useAssessmentStats();
+  const { data: stats, isLoading, error } = useAssessmentStats();
+
+  if (error) {
+    return (
+      <div className="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        Failed to load stats: {(error as Error).message}
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
-          <Card key={i}>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <Skeleton className="h-4 w-24" />
-              <Skeleton className="h-4 w-4" />
-            </CardHeader>
-            <CardContent>
-              <Skeleton className="h-8 w-16" />
-            </CardContent>
-          </Card>
+          <div key={i} className="rounded-lg border border-gray-200 bg-white p-5">
+            <Skeleton className="mb-3 h-3 w-28" />
+            <Skeleton className="h-8 w-16" />
+          </div>
         ))}
       </div>
     );
   }
 
-  const cards = [
-    {
-      title: "Total Assessments",
-      value: stats?.total ?? 0,
-      icon: ClipboardList,
-      color: "text-muted-foreground",
-    },
-    {
-      title: "Critical Alerts",
-      value: stats?.critical ?? 0,
-      icon: AlertTriangle,
-      color: "text-red-500",
-    },
-    {
-      title: "Processing",
-      value: stats?.processing ?? 0,
-      icon: Loader2,
-      color: "text-blue-500",
-    },
-  ];
-
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {cards.map((card) => (
-        <Card key={card.title}>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
-            <card.icon className={`h-4 w-4 ${card.color}`} />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{card.value}</div>
-          </CardContent>
-        </Card>
+    <div className="grid gap-4 sm:grid-cols-3">
+      {CARDS.map((card) => (
+        <div
+          key={card.title}
+          className="flex items-start justify-between rounded-lg border border-gray-200 bg-white p-5 shadow-sm"
+        >
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+              {card.title}
+            </p>
+            <p className={cn("mt-1.5 text-3xl font-semibold", card.valueColor)}>
+              {stats?.[card.key] ?? 0}
+            </p>
+          </div>
+          <div className={cn("rounded-lg p-2", card.iconBg)}>
+            <card.icon className={cn("h-5 w-5", card.iconColor)} />
+          </div>
+        </div>
       ))}
     </div>
   );

@@ -14,17 +14,19 @@ export function DashboardShell({
   children,
 }: DashboardShellProps) {
   return (
-    <div className="space-y-6 p-6 lg:p-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-          {description && (
-            <p className="text-muted-foreground">{description}</p>
-          )}
+    <div className="flex flex-col">
+      <div className="border-b border-gray-200 bg-white px-6 py-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-lg font-semibold text-gray-900">{title}</h1>
+            {description && (
+              <p className="mt-0.5 text-sm text-gray-500">{description}</p>
+            )}
+          </div>
+          {actions}
         </div>
-        {actions}
       </div>
-      {children}
+      <div className="p-6">{children}</div>
     </div>
   );
 }

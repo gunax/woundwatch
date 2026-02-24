@@ -11,15 +11,15 @@ medgemma/
 ├── backend/              # FastAPI backend with MedGemma AI model
 │   ├── app/              # Application code (API, services, models)
 │   └── docker/           # Docker Compose for PostgreSQL + MinIO
-├── patient-portal/       # Next.js patient-facing web app (PWA)
-└── clinical-dashboard/   # (Planned) Clinical dashboard for healthcare providers
+├── patient-portal/       # Next.js patient-facing web app (PWA, port 3000)
+└── clinical-dashboard/   # Next.js desktop dashboard for clinicians (port 3001)
 ```
 
 ## Prerequisites
 
 - **Docker and Docker Compose** - for PostgreSQL and MinIO
 - **Python 3.11+** - for the backend
-- **Node.js 18+** - for the patient portal
+- **Node.js 18+** - for the patient portal and clinical dashboard
 
 ## Running the Application
 
@@ -82,24 +82,44 @@ npm run dev
 The patient portal will be available at:
 - **App**: http://localhost:3000
 
+### 4. Start the Clinical Dashboard
+
+```bash
+cd clinical-dashboard
+
+# Install dependencies (first time only)
+npm install
+
+# Start the dev server
+npm run dev
+```
+
+The clinical dashboard will be available at:
+- **App**: http://localhost:3001
+
+> The dashboard requires a valid `X-API-Key` header to call the backend list endpoint.
+> The dev key is pre-configured in `clinical-dashboard/.env.local` (`dev_clinical_key`).
+
 ### Quick Reference
 
-| Service          | URL                    | Notes                        |
-|------------------|------------------------|------------------------------|
-| Patient Portal   | http://localhost:3000   | Next.js dev server           |
-| Backend API      | http://localhost:8000   | FastAPI with auto-reload     |
-| API Docs         | http://localhost:8000/docs | Interactive Swagger UI    |
-| MinIO Console    | http://localhost:9001   | `minioadmin` / `minioadmin`  |
-| PostgreSQL       | localhost:5432          | `postgres` / `postgres`      |
+| Service              | URL                       | Notes                            |
+|----------------------|---------------------------|----------------------------------|
+| Patient Portal       | http://localhost:3000      | Next.js dev server (mobile PWA)  |
+| Clinical Dashboard   | http://localhost:3001      | Next.js dev server (desktop)     |
+| Backend API          | http://localhost:8000      | FastAPI with auto-reload         |
+| API Docs             | http://localhost:8000/docs | Interactive Swagger UI           |
+| MinIO Console        | http://localhost:9001      | `minioadmin` / `minioadmin`      |
+| PostgreSQL           | localhost:5432             | `postgres` / `postgres`          |
 
 ## How It Works
 
 1. Patient opens the portal on their phone and starts an assessment
-2. They answer questions about their surgery, symptoms, and medical history
+2. They enter surgery details (type, date, wound location)
 3. They take 1-3 photos of their surgical wound using their phone camera
 4. The app submits the questionnaire and images to the backend API
 5. The backend processes images with MedGemma AI and returns a risk assessment
 6. The patient sees their infection risk level, findings, and recommendations
+7. Clinicians review all assessments on the clinical dashboard, with filters, risk charts, and detailed views
 
 ## Development
 
@@ -121,6 +141,15 @@ npm run dev
 ```
 
 Built with Next.js 16, Tailwind CSS, shadcn/ui, and designed mobile-first as a PWA.
+
+### Clinical Dashboard
+
+```bash
+cd clinical-dashboard
+npm run dev
+```
+
+Built with Next.js 16, Tailwind CSS, shadcn/ui, TanStack Table, and Recharts. Desktop-first layout for healthcare providers to review SSI assessments.
 
 ### Running Tests
 

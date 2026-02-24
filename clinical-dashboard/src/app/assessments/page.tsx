@@ -22,7 +22,7 @@ function AssessmentListContent() {
     offset: parseInt(searchParams.get("offset") ?? "0", 10),
   };
 
-  const { data, isLoading } = useAssessmentList(filters);
+  const { data, isLoading, error } = useAssessmentList(filters);
 
   const handlePageChange = useCallback(
     (newOffset: number) => {
@@ -46,6 +46,7 @@ function AssessmentListContent() {
         limit={filters.limit ?? PAGE_SIZE}
         offset={filters.offset ?? 0}
         isLoading={isLoading}
+        error={error as Error | null}
         onPageChange={handlePageChange}
       />
     </DashboardShell>
