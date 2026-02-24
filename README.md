@@ -12,7 +12,8 @@ medgemma/
 │   ├── app/              # Application code (API, services, models)
 │   └── docker/           # Docker Compose for PostgreSQL + MinIO
 ├── patient-portal/       # Next.js patient-facing web app (PWA, port 3000)
-└── clinical-dashboard/   # Next.js desktop dashboard for clinicians (port 3001)
+├── clinical-dashboard/   # Next.js desktop dashboard for clinicians (port 3001)
+└── training/             # LoRA fine-tuning scripts for MedGemma on SurgWound dataset
 ```
 
 ## Prerequisites
@@ -150,6 +151,28 @@ npm run dev
 ```
 
 Built with Next.js 16, Tailwind CSS, shadcn/ui, TanStack Table, and Recharts. Desktop-first layout for healthcare providers to review SSI assessments.
+
+### Training (Fine-tuning MedGemma)
+
+The `training/` directory contains scripts to fine-tune MedGemma on the [SurgWound dataset](https://huggingface.co/datasets/SurgWound) using LoRA (Low-Rank Adaptation), targeting SSI prediction from wound images.
+
+```bash
+cd training
+
+# Install dependencies (separate venv recommended)
+pip install -r requirements.txt
+
+# Explore available dataset fields
+python train.py --explore
+
+# Fine-tune the 4B model (default)
+python train.py --output_dir ./output/medgemma-ssi-lora
+
+# Fine-tune the 27B model (~80 GB VRAM required)
+python train.py --model_id google/medgemma-27b-it --output_dir ./output/medgemma27b-ssi-lora
+```
+
+An interactive `notebook.ipynb` is also included for step-by-step exploration and experimentation.
 
 ### Running Tests
 
