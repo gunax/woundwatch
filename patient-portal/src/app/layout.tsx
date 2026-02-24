@@ -15,13 +15,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SSI Wound Assessment",
-  description: "AI-powered surgical site infection risk assessment",
+  title: "WoundWatch",
+  description: "AI-powered post-surgical wound monitoring for early SSI detection",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "SSI Assessment",
+    title: "WoundWatch",
   },
 };
 

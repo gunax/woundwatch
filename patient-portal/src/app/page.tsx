@@ -15,7 +15,7 @@ import { Stethoscope, Camera, FileText, CheckCircle2, AlertCircle } from 'lucide
 export default function HomePage() {
   return (
     <>
-      <Header title="SSI Assessment" />
+      <Header title="WoundWatch" />
       <MobileContainer className="py-8">
         <div className="space-y-6">
           {/* Hero Card */}
@@ -25,7 +25,7 @@ export default function HomePage() {
                 <Stethoscope className="h-8 w-8 text-primary" />
               </div>
               <CardTitle className="text-2xl">
-                Surgical Site Infection Assessment
+                WoundWatch
               </CardTitle>
               <CardDescription className="text-base">
                 AI-powered wound analysis to help monitor your surgical recovery

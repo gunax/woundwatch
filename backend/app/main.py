@@ -76,7 +76,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description="SSI Risk Assessment API using MedGemma",
+        description="WoundWatch — AI-powered post-surgical wound monitoring using MedGemma",
         lifespan=lifespan,
         docs_url="/docs",
         redoc_url="/redoc",

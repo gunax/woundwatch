@@ -1,7 +1,7 @@
 {
-  "name": "SSI Wound Assessment",
-  "short_name": "SSI Assessment",
-  "description": "Post-surgical wound assessment portal",
+  "name": "WoundWatch",
+  "short_name": "WoundWatch",
+  "description": "AI-powered post-surgical wound monitoring",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

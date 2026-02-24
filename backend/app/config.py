@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
     # App metadata
-    app_name: str = "SSI Risk Assessment API"
+    app_name: str = "WoundWatch API"
     app_version: str = "1.0.0"
     debug: bool = False
 

@@ -1,6 +1,6 @@
-# MedGemma SSI Risk Assessment System
+# WoundWatch
 
-AI-powered Surgical Site Infection (SSI) risk assessment system for the [MedGemma Impact Challenge](https://www.kaggle.com/competitions/med-gemma-impact-challenge/overview).
+AI-powered post-surgical wound monitoring for early SSI detection. Built for the [MedGemma Impact Challenge](https://www.kaggle.com/competitions/med-gemma-impact-challenge/overview).
 
 ## Architecture
 

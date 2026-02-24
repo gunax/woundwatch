@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SSI Clinical Dashboard",
-  description: "Clinical review dashboard for SSI risk assessments",
+  title: "WoundWatch — Clinical Dashboard",
+  description: "WoundWatch clinical review dashboard for SSI risk assessments",
 };
 
 export default function RootLayout({

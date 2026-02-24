@@ -1,7 +1,7 @@
 {
-  "name": "medgemma-ssi-assessment",
+  "name": "woundwatch",
   "version": "1.0.0",
-  "description": "AI-powered Surgical Site Infection risk assessment system",
+  "description": "WoundWatch — AI-powered post-surgical wound monitoring for early SSI detection",
   "private": true,
   "scripts": {
     "dev": "docker-compose up",

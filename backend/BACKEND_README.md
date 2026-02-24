@@ -1,10 +1,10 @@
-# MedGemma SSI Risk Assessment Backend
+# WoundWatch — Backend
 
-FastAPI backend for surgical site infection (SSI) risk assessment using Google's MedGemma 1.5 4B multimodal medical AI model.
+FastAPI backend for the WoundWatch SSI risk assessment system, powered by Google's MedGemma 1.5 4B multimodal medical AI model.
 
 ## Overview
 
-This backend processes patient-submitted wound images and symptom questionnaires to generate AI-powered SSI risk assessments. It's designed for the [MedGemma Impact Challenge](https://www.kaggle.com/competitions/med-gemma-impact-challenge/).
+This backend processes patient-submitted wound images and surgery questionnaires to generate AI-powered SSI risk assessments. Built for the [MedGemma Impact Challenge](https://www.kaggle.com/competitions/med-gemma-impact-challenge/).
 
 ### Architecture
 

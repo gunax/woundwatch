@@ -21,7 +21,7 @@ export function Sidebar() {
           <Stethoscope className="h-4 w-4 text-white" />
         </div>
         <div className="leading-tight">
-          <p className="text-sm font-semibold text-gray-900">SSI Monitor</p>
+          <p className="text-sm font-semibold text-gray-900">WoundWatch</p>
           <p className="text-[11px] text-gray-500">Clinical Dashboard</p>
         </div>
       </div>
@@ -64,7 +64,7 @@ export function Sidebar() {
 
       {/* Footer */}
       <div className="border-t border-gray-100 px-5 py-3">
-        <p className="text-[11px] text-gray-400">SSI Risk Assessment v1.0</p>
+        <p className="text-[11px] text-gray-400">WoundWatch v1.0</p>
       </div>
     </aside>
   );
