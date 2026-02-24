@@ -313,26 +313,6 @@ export default function ResultPage() {
             </CardContent>
           </Card>
 
-          {/* Medical Disclaimer */}
-          <Card className="border-amber-500/50 bg-amber-50 dark:bg-amber-950/20">
-            <CardContent className="pt-6">
-              <div className="flex gap-3">
-                <AlertCircle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-500" />
-                <div className="space-y-1 text-sm">
-                  <p className="font-medium text-amber-900 dark:text-amber-100">
-                    Important Medical Disclaimer
-                  </p>
-                  <p className="text-amber-800 dark:text-amber-200">
-                    This assessment is for informational purposes only and does not replace
-                    professional medical advice, diagnosis, or treatment. Always seek the advice
-                    of your physician or other qualified health provider with any questions you
-                    may have regarding a medical condition.
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Actions */}
           <div className="flex gap-3">
             <Link href="/" className="flex-1">

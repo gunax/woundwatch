@@ -104,24 +104,6 @@ export function Step5Review({ formData }: Step5Props) {
           )}
         </CardContent>
       </Card>
-
-      {/* Disclaimer */}
-      <Card className="border-amber-500/50 bg-amber-50 dark:bg-amber-950/20">
-        <CardContent className="pt-6">
-          <div className="flex gap-3">
-            <AlertCircle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-500" />
-            <div className="space-y-1 text-sm">
-              <p className="font-medium text-amber-900 dark:text-amber-100">
-                Important Medical Disclaimer
-              </p>
-              <p className="text-amber-800 dark:text-amber-200">
-                This assessment is for informational purposes only and does not replace professional medical advice.
-                If you experience severe symptoms, seek immediate medical attention.
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

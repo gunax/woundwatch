@@ -77,26 +77,6 @@ export default function HomePage() {
             </CardContent>
           </Card>
 
-          {/* Important Notice */}
-          <Card className="border-amber-500/50 bg-amber-50 dark:bg-amber-950/20">
-            <CardContent className="pt-6">
-              <div className="flex gap-3">
-                <AlertCircle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-500" />
-                <div className="space-y-2 text-sm">
-                  <p className="font-medium text-amber-900 dark:text-amber-100">
-                    Important Medical Disclaimer
-                  </p>
-                  <ul className="list-inside list-disc space-y-1 text-amber-800 dark:text-amber-200">
-                    <li>This assessment is for informational purposes only</li>
-                    <li>It does not replace professional medical advice</li>
-                    <li>If you experience severe symptoms, seek immediate medical attention</li>
-                    <li>Always consult with your healthcare provider about your recovery</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Start Button */}
           <Link href="/assessment/step/1" className="block">
             <Button size="lg" className="h-14 w-full text-lg">
